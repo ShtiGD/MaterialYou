@@ -13,13 +13,11 @@ jobs:
           submodules: recursive
 
       - name: Set up Theos
-        uses: Beerpsi/setup-theos@v2
-        with:
-          sdks: iPhoneOS16.5.sdk
+        uses: beerpiss/theos-action@v1
 
       - name: Build Rootless Package
         run: |
-          make clean package THEOS_PACKAGE_SCHEME=rootless FINALPACKAGE=1
+          chmod +x build.sh && ./build.sh || make clean package THEOS_PACKAGE_SCHEME=rootless FINALPACKAGE=1
 
       - name: Upload DEB Artifact
         uses: actions/upload-artifact@v4

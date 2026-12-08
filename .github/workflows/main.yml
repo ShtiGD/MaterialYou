@@ -12,8 +12,14 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Set up Theos
-        uses: beerpiss/theos-action@v1
+      - name: Install Theos & iOS SDK
+        run: |
+          sudo apt-get update && sudo apt-get install -y fakeroot git perl clang ldid unzip wget
+          git clone --recursive https://github.com $HOME/theos
+          wget -q https://github.com -O /tmp/sdks.zip
+          unzip -q /tmp/sdks.zip -d /tmp/
+          mv /tmp/sdks-master/*.sdk $HOME/theos/sdks/
+          echo "THEOS=$HOME/theos" >> $GITHUB_ENV
 
       - name: Build Rootless Package
         run: |
